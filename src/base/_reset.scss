@@ -1,0 +1,58 @@
+// Maqsad: brauzerlararo standart uslublar farqini yo'qotish va
+// utilities/components qatlamlari uchun neytral zamin yaratish.
+// Barcha qiymatlar base/_root.scss'da e'lon qilingan --zr-* o'zgaruvchilarga bog'langan.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--zr-font-family);
+  font-size: var(--zr-font-size-base);
+  line-height: var(--zr-line-height-base);
+  background-color: var(--zr-body-bg);
+  color: var(--zr-body-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}

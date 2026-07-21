@@ -17,4 +17,14 @@
   @each $name, $value in v.$zr-radii {
     --zr-radius-#{$name}: #{$value};
   }
+
+  --zr-font-family: #{v.$zr-font-family};
+  --zr-font-size-base: #{v.$zr-font-size-base};
+  --zr-line-height-base: #{v.$zr-line-height-base};
+
+  // Semantik alias: reset shu ikkitasini ishlatadi, shunda kelajakda
+  // (masalan dark-mode'da) --zr-light/--zr-dark'ni o'zgartirmasdan
+  // faqat shu ikki qatorni qayta belgilash yetarli bo'ladi.
+  --zr-body-bg: var(--zr-light);
+  --zr-body-color: var(--zr-dark);
 }
