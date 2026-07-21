@@ -1,0 +1,5 @@
+// Boshqa qatlamlar (base, utilities, components) shu faylni
+// bitta manba sifatida chaqiradi: @use "../abstracts" as ab;
+@forward "variables";
+@forward "functions";
+@forward "mixins";

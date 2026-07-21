@@ -1,0 +1,12 @@
+@use "sass:map";
+@use "variables" as v;
+
+// Foydalanish: @include zr-respond("md") { ... }
+@mixin zr-respond($breakpoint) {
+  @if not map.has-key(v.$zr-breakpoints, $breakpoint) {
+    @error "ZarraCSS: `#{$breakpoint}` nomli breakpoint topilmadi. Mavjudlari: #{map.keys(v.$zr-breakpoints)}";
+  }
+  @media (min-width: map.get(v.$zr-breakpoints, $breakpoint)) {
+    @content;
+  }
+}

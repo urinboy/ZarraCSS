@@ -1,0 +1,23 @@
+@use "sass:map";
+@use "variables" as v;
+
+@function zr-color($name) {
+  @if not map.has-key(v.$zr-colors, $name) {
+    @error "ZarraCSS: `#{$name}` nomli rang topilmadi. Mavjudlari: #{map.keys(v.$zr-colors)}";
+  }
+  @return map.get(v.$zr-colors, $name);
+}
+
+@function zr-space($key) {
+  @if not map.has-key(v.$zr-spacers, $key) {
+    @error "ZarraCSS: `#{$key}` nomli spacer topilmadi. Mavjudlari: #{map.keys(v.$zr-spacers)}";
+  }
+  @return map.get(v.$zr-spacers, $key);
+}
+
+@function zr-radius($name) {
+  @if not map.has-key(v.$zr-radii, $name) {
+    @error "ZarraCSS: `#{$name}` nomli radius topilmadi. Mavjudlari: #{map.keys(v.$zr-radii)}";
+  }
+  @return map.get(v.$zr-radii, $name);
+}
