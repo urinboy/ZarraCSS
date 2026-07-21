@@ -1,0 +1,14 @@
+{
+  "name": "zarracss",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yengil, modulli va CSS custom properties asosidagi utility-first CSS framework",
+  "main": "dist/zarra.min.css",
+  "scripts": {
+    "build": "sass src/zarra.scss dist/zarra.min.css --style=compressed --no-source-map",
+    "watch": "sass --watch src/zarra.scss dist/zarra.min.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.101.0"
+  }
+}
