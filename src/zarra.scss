@@ -1,0 +1,12 @@
+// ZarraCSS — bosh fayl
+// Build: npm run build  ->  dist/zarra.min.css
+
+@forward "abstracts";
+
+@use "base/root";
+
+// Keyingi bosqichlar shu yerga qo'shiladi:
+// @use "base/reset";
+// @use "utilities/spacing";
+// @use "utilities/display";
+// @use "components/button";

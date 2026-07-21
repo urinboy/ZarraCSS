@@ -1,0 +1,20 @@
+// abstracts/_variables.scss'dagi Sass xaritalarini haqiqiy
+// CSS Custom Properties'ga aylantiradi. Runtime'da (masalan ZarraJS
+// orqali) qayta yozib bo'ladigan yagona qatlam shu — utilities va
+// komponentlar hech qachon xom qiymatni emas, shu o'zgaruvchilarni ishlatadi.
+@use "sass:map";
+@use "../abstracts/variables" as v;
+
+:root {
+  @each $name, $value in v.$zr-colors {
+    --zr-#{$name}: #{$value};
+  }
+
+  @each $key, $value in v.$zr-spacers {
+    --zr-space-#{$key}: #{$value};
+  }
+
+  @each $name, $value in v.$zr-radii {
+    --zr-radius-#{$name}: #{$value};
+  }
+}
