@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZarraCSS — Demo</title>
+  <link rel="stylesheet" href="dist/zarra.min.css" />
+  <style>
+    /* Faqat shu demo sahifasi uchun, ZarraCSS'ning bir qismi emas */
+    .demo-container { max-width: 48rem; margin-inline: auto; }
+    .demo-swatch { border-radius: var(--zr-radius-sm); border: 1px solid color-mix(in srgb, var(--zr-dark) 12%, transparent); }
+  </style>
+</head>
+<body>
+  <main class="demo-container zr-p-4">
+    <h1 class="zr-text-xl zr-font-bold zr-mb-2">ZarraCSS</h1>
+    <p class="zr-mb-5">Barcha utility va komponentlarni shu sahifada tekshiring. Oynani torraytirib, mobil ko'rinishini ham baholang.</p>
+
+    <section class="zr-mb-5">
+      <h2 class="zr-font-bold zr-mb-2">Tugmalar (.zr-btn)</h2>
+      <div class="zr-d-flex zr-gap-2" style="flex-wrap: wrap;">
+        <button class="zr-btn zr-btn-primary">Primary</button>
+        <button class="zr-btn zr-btn-success">Success</button>
+        <button class="zr-btn zr-btn-danger">Danger</button>
+        <button class="zr-btn zr-btn-warning">Warning</button>
+        <button class="zr-btn zr-btn-dark">Dark</button>
+        <button class="zr-btn zr-btn-light">Light</button>
+        <button class="zr-btn zr-btn-primary" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section class="zr-mb-5">
+      <h2 class="zr-font-bold zr-mb-2">Input (.zr-form-control)</h2>
+      <input class="zr-form-control" type="text" placeholder="Ismingizni kiriting" />
+    </section>
+
+    <section class="zr-mb-5">
+      <h2 class="zr-font-bold zr-mb-2">Card (.zr-card)</h2>
+      <div class="zr-card">
+        <p class="zr-font-bold zr-mb-1">Karta sarlavhasi</p>
+        <p>Kontentni ajratib ko'rsatish uchun oddiy boks.</p>
+      </div>
+    </section>
+
+    <section class="zr-mb-5">
+      <h2 class="zr-font-bold zr-mb-2">Layout / Spacing / Rang o'zgaruvchilari</h2>
+      <div class="zr-d-flex zr-justify-between zr-items-center zr-p-3" style="background-color: var(--zr-light); border-radius: var(--zr-radius-md);">
+        <span>Chap (justify-between)</span>
+        <span>O'ng</span>
+      </div>
+      <div class="zr-d-flex zr-gap-2 zr-mt-3" style="flex-wrap: wrap;">
+        <div class="demo-swatch zr-p-3" style="background-color: var(--zr-primary); color: #fff;">primary</div>
+        <div class="demo-swatch zr-p-3" style="background-color: var(--zr-success); color: #fff;">success</div>
+        <div class="demo-swatch zr-p-3" style="background-color: var(--zr-danger); color: #fff;">danger</div>
+        <div class="demo-swatch zr-p-3" style="background-color: var(--zr-warning); color: var(--zr-dark);">warning</div>
+        <div class="demo-swatch zr-p-3" style="background-color: var(--zr-dark); color: #fff;">dark</div>
+        <div class="demo-swatch zr-p-3" style="background-color: var(--zr-light); color: var(--zr-dark);">light</div>
+      </div>
+    </section>
+
+    <section class="zr-mb-5">
+      <h2 class="zr-font-bold zr-mb-2">Dropdown (.zr-dropdown)</h2>
+      <div class="zr-dropdown">
+        <button class="zr-btn zr-btn-dark" id="dropdown-trigger">Menyu</button>
+        <div class="zr-dropdown-menu" id="dropdown-menu">
+          <button class="zr-dropdown-item">Profil</button>
+          <button class="zr-dropdown-item">Sozlamalar</button>
+          <button class="zr-dropdown-item">Chiqish</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="zr-mb-5">
+      <h2 class="zr-font-bold zr-mb-2">Modal (.zr-modal)</h2>
+      <button class="zr-btn zr-btn-primary" id="modal-trigger">Modalni ochish</button>
+    </section>
+  </main>
+
+  <div class="zr-modal" id="demo-modal">
+    <div class="zr-modal-content">
+      <h3 class="zr-font-bold zr-mb-2">Modal sarlavhasi</h3>
+      <p class="zr-mb-3">Bu faqat CSS ko'rinishi — ochilib-yopilish mantig'ini ZarraJS boshqaradi. Hozircha demo uchun oddiy JS ishlatilgan.</p>
+      <button class="zr-btn zr-btn-danger" id="modal-close">Yopish</button>
+    </div>
+  </div>
+
+  <script>
+    // ZarraJS hali yo'q. Bu shunchaki .is-open konvensiyasini ko'rsatish
+    // uchun vaqtinchalik demo skripti — ZarraCSS'ning bir qismi emas.
+    document.getElementById("dropdown-trigger").addEventListener("click", () => {
+      document.getElementById("dropdown-menu").classList.toggle("is-open");
+    });
+    document.getElementById("modal-trigger").addEventListener("click", () => {
+      document.getElementById("demo-modal").classList.add("is-open");
+    });
+    document.getElementById("modal-close").addEventListener("click", () => {
+      document.getElementById("demo-modal").classList.remove("is-open");
+    });
+  </script>
+</body>
+</html>
