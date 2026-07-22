@@ -11,6 +11,16 @@ $zr-btn-dark-text-colors: "light", "warning";
   @return #fff;
 }
 
+// "light" fon --zr-body-bg bilan bir xil bo'lgani uchun (ikkalasi ham
+// --zr-light), shu variant uchun aniq border kerak, aks holda tugma
+// sahifa foniga singib ko'rinmay qoladi.
+@function zr-btn-border-color($name) {
+  @if $name == "light" {
+    @return color-mix(in srgb, var(--zr-dark) 20%, transparent);
+  }
+  @return var(--zr-#{$name});
+}
+
 .zr-btn {
   display: inline-flex;
   align-items: center;
@@ -35,7 +45,7 @@ $zr-btn-dark-text-colors: "light", "warning";
 @each $name, $value in v.$zr-colors {
   .zr-btn-#{$name} {
     background-color: var(--zr-#{$name});
-    border-color: var(--zr-#{$name});
+    border-color: zr-btn-border-color($name);
     color: zr-btn-text-color($name);
   }
 }
