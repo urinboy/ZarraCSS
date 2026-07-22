@@ -1,0 +1,29 @@
+.zr-form-control {
+  display: block;
+  width: 100%;
+  padding: var(--zr-space-2) var(--zr-space-3);
+  font-family: inherit;
+  font-size: var(--zr-font-size-base);
+  line-height: var(--zr-line-height-base);
+  color: var(--zr-body-color);
+  background-color: #fff;
+  border: 1px solid color-mix(in srgb, var(--zr-dark) 20%, transparent);
+  border-radius: var(--zr-radius-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zr-form-control::placeholder {
+  color: color-mix(in srgb, var(--zr-dark) 45%, transparent);
+}
+
+.zr-form-control:focus {
+  outline: none;
+  border-color: var(--zr-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--zr-primary) 15%, transparent);
+}
+
+.zr-form-control:disabled {
+  background-color: var(--zr-light);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
