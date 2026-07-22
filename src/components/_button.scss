@@ -1,0 +1,41 @@
+@use "sass:list";
+@use "../abstracts/variables" as v;
+
+// Bu ranglar och fonga ega, shuning uchun ustida oq emas, qorong'i matn kerak.
+$zr-btn-dark-text-colors: "light", "warning";
+
+@function zr-btn-text-color($name) {
+  @if list.index($zr-btn-dark-text-colors, $name) {
+    @return var(--zr-dark);
+  }
+  @return #fff;
+}
+
+.zr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--zr-space-1);
+  padding: var(--zr-space-2) var(--zr-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--zr-radius-md);
+  font-family: inherit;
+  font-size: var(--zr-font-size-base);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.zr-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@each $name, $value in v.$zr-colors {
+  .zr-btn-#{$name} {
+    background-color: var(--zr-#{$name});
+    border-color: var(--zr-#{$name});
+    color: zr-btn-text-color($name);
+  }
+}
