@@ -1,0 +1,48 @@
+// Faqat ko'rinish: ochish/yopish (.is-open qo'shish/olib tashlash) ZarraJS zimmasida.
+// Kutilayotgan HTML:
+// <div class="zr-dropdown">
+//   <button class="zr-btn">...</button>
+//   <div class="zr-dropdown-menu">
+//     <button class="zr-dropdown-item">...</button>
+//   </div>
+// </div>
+
+.zr-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.zr-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 10rem;
+  margin-top: var(--zr-space-1);
+  padding: var(--zr-space-1);
+  background-color: #fff;
+  border: 1px solid color-mix(in srgb, var(--zr-dark) 12%, transparent);
+  border-radius: var(--zr-radius-md);
+  box-shadow: 0 10px 25px color-mix(in srgb, var(--zr-dark) 15%, transparent);
+  z-index: 1000;
+}
+
+.zr-dropdown-menu.is-open {
+  display: block;
+}
+
+.zr-dropdown-item {
+  display: block;
+  width: 100%;
+  padding: var(--zr-space-2) var(--zr-space-3);
+  border: none;
+  border-radius: var(--zr-radius-sm);
+  background: none;
+  color: var(--zr-body-color);
+  text-align: left;
+  cursor: pointer;
+}
+
+.zr-dropdown-item:hover {
+  background-color: var(--zr-light);
+}

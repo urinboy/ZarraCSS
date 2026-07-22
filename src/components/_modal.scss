@@ -1,0 +1,25 @@
+// Faqat ko'rinish: ochish/yopish (.is-open qo'shish/olib tashlash) ZarraJS zimmasida.
+// Kutilayotgan HTML: <div class="zr-modal"><div class="zr-modal-content">...</div></div>
+
+.zr-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--zr-space-3);
+  background-color: color-mix(in srgb, var(--zr-dark) 55%, transparent);
+  z-index: 1000;
+}
+
+.zr-modal.is-open {
+  display: flex;
+}
+
+.zr-modal-content {
+  width: 100%;
+  max-width: 32rem;
+  background-color: #fff;
+  border-radius: var(--zr-radius-lg);
+  padding: var(--zr-space-4);
+}
