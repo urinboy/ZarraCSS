@@ -1,0 +1,42 @@
+@use "../abstracts/variables" as v;
+
+// m -> margin, p -> padding
+$zr-spacing-props: (
+  "m": margin,
+  "p": padding
+);
+
+// t/r/b/l -> bitta tomon uchun qisqartma
+$zr-spacing-sides: (
+  "t": top,
+  "r": right,
+  "b": bottom,
+  "l": left
+);
+
+@each $prop-key, $prop-css in $zr-spacing-props {
+  @each $size-key, $size-value in v.$zr-spacers {
+    // .zr-m-2, .zr-p-3 -> barcha tomonlar
+    .zr-#{$prop-key}-#{$size-key} {
+      #{$prop-css}: var(--zr-space-#{$size-key});
+    }
+
+    // .zr-mx-2 -> chap+o'ng, .zr-my-2 -> yuqori+past
+    .zr-#{$prop-key}x-#{$size-key} {
+      #{$prop-css}-left: var(--zr-space-#{$size-key});
+      #{$prop-css}-right: var(--zr-space-#{$size-key});
+    }
+
+    .zr-#{$prop-key}y-#{$size-key} {
+      #{$prop-css}-top: var(--zr-space-#{$size-key});
+      #{$prop-css}-bottom: var(--zr-space-#{$size-key});
+    }
+
+    // .zr-mt-2, .zr-pl-3 -> bitta tomon
+    @each $side-key, $side-css in $zr-spacing-sides {
+      .zr-#{$prop-key}#{$side-key}-#{$size-key} {
+        #{$prop-css}-#{$side-css}: var(--zr-space-#{$size-key});
+      }
+    }
+  }
+}

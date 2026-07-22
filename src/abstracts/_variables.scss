@@ -37,5 +37,13 @@ $zr-breakpoints: (
 
 // Reset/typography uchun asosiy qiymatlar (base/_reset.scss shularga tayanadi)
 $zr-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-$zr-font-size-base: 1rem;
 $zr-line-height-base: 1.5;
+
+// Typography shkalasi — .zr-text-sm/.zr-text-xl utility'lari va body'ning
+// standart o'lchami ("base") shu yagona xaritadan olinadi.
+$zr-font-sizes: (
+  "sm": 0.875rem,
+  "base": 1rem,
+  "lg": 1.125rem,
+  "xl": 1.25rem
+);

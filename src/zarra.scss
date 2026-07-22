@@ -6,7 +6,10 @@
 @use "base/root";
 @use "base/reset";
 
+@use "utilities/display";
+@use "utilities/flex-grid";
+@use "utilities/spacing";
+@use "utilities/text";
+
 // Keyingi bosqichlar shu yerga qo'shiladi:
-// @use "utilities/spacing";
-// @use "utilities/display";
 // @use "components/button";

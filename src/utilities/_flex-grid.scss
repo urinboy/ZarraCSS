@@ -1,0 +1,36 @@
+@use "../abstracts/variables" as v;
+
+.zr-justify-start {
+  justify-content: flex-start;
+}
+
+.zr-justify-center {
+  justify-content: center;
+}
+
+.zr-justify-between {
+  justify-content: space-between;
+}
+
+.zr-justify-end {
+  justify-content: flex-end;
+}
+
+.zr-items-start {
+  align-items: flex-start;
+}
+
+.zr-items-center {
+  align-items: center;
+}
+
+.zr-items-end {
+  align-items: flex-end;
+}
+
+// .zr-gap-0 dan .zr-gap-5 gacha ($zr-spacers xaritasidan generatsiya qilinadi)
+@each $key, $value in v.$zr-spacers {
+  .zr-gap-#{$key} {
+    gap: var(--zr-space-#{$key});
+  }
+}

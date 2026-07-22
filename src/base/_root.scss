@@ -19,8 +19,11 @@
   }
 
   --zr-font-family: #{v.$zr-font-family};
-  --zr-font-size-base: #{v.$zr-font-size-base};
   --zr-line-height-base: #{v.$zr-line-height-base};
+
+  @each $key, $value in v.$zr-font-sizes {
+    --zr-font-size-#{$key}: #{$value};
+  }
 
   // Semantik alias: reset shu ikkitasini ishlatadi, shunda kelajakda
   // (masalan dark-mode'da) --zr-light/--zr-dark'ni o'zgartirmasdan
