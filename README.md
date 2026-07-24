@@ -18,6 +18,10 @@ npm run watch    # o'zgarishlarni kuzatib, avtomatik qayta build qiladi
 
 Demo/test uchun `index.html`ni brauzerda oching (masalan `npx serve .`).
 
+## Versiyalash va nashr qilish
+
+Versiyalar qo'lda emas, commit xabarlaridan avtomatik hisoblanadi va `master`ga push qilinganda GitHub Actions orqali npm'ga avtomatik nashr qilinadi. Qoida va ishlash tartibi: [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ## Papka strukturasi
 
 ```
