@@ -2,7 +2,27 @@
   "branches": ["master"],
   "plugins": [
     "@semantic-release/commit-analyzer",
-    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/release-notes-generator",
+      {
+        "preset": "conventionalcommits",
+        "presetConfig": {
+          "types": [
+            { "type": "feat", "section": "Qo'shildi" },
+            { "type": "fix", "section": "Tuzatildi" },
+            { "type": "perf", "section": "Tuzatildi" },
+            { "type": "refactor", "section": "O'zgartirildi" },
+            { "type": "revert", "section": "O'zgartirildi" },
+            { "type": "docs", "hidden": true },
+            { "type": "chore", "hidden": true },
+            { "type": "style", "hidden": true },
+            { "type": "test", "hidden": true },
+            { "type": "build", "hidden": true },
+            { "type": "ci", "hidden": true }
+          ]
+        }
+      }
+    ],
     "@semantic-release/changelog",
     "@semantic-release/npm",
     [
